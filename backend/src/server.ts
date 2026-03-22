@@ -117,6 +117,10 @@ app.post('/api/consult/message', upload.single('audio'), async (req, res) => {
 // ---------------------------------------------------------
 // START SERVER
 // ---------------------------------------------------------
-app.listen(port, () => {
-    console.log(`[server]: Auxo API running at http://localhost:${port}`);
-});
+if (process.env.NODE_ENV !== 'production' || process.env.VERCEL !== '1') {
+    app.listen(port, () => {
+        console.log(`[server]: Auxo API running at http://localhost:${port}`);
+    });
+}
+
+export default app;
